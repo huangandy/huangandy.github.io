@@ -779,16 +779,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .fs-visual { position: relative; height: min(78vh, 720px); }
 .fs-phone {
-  aspect-ratio: 640 / 1403;
+  /* 邊框跟著截圖的比例走，截圖不裁切 */
   border-radius: 14% / 6.5%;
   padding: 3%;
   background: linear-gradient(145deg, #3a3f4a, #0d0f14 40%, #1d2028);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 40px 80px -24px rgba(60, 30, 20, 0.45);
 }
-.fs-phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 11% / 5.2%; }
-.fs-visual .fs-phone { position: absolute; height: 100%; }
+.fs-phone img { display: block; width: 100%; height: auto; border-radius: 11% / 5.2%; }
+.fs-visual { --h: min(78vh, 720px); }
+.fs-visual .fs-phone { position: absolute; width: calc(var(--h) * 0.43); }
 .fs-front { left: 4%; top: 0; transform: rotate(-6deg); z-index: 2; }
-.fs-back { right: 6%; top: 7%; height: 88% !important; transform: rotate(7deg); opacity: 0.96; }
+.fs-back { right: 6%; top: 7%; width: calc(var(--h) * 0.38) !important; transform: rotate(7deg); opacity: 0.96; }
 .fs-bubble {
   position: absolute;
   z-index: 3;
@@ -844,7 +845,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero-icon { opacity: 0.9; }
   .flagship { padding-top: 96px; }
   .fs-inner { grid-template-columns: 1fr; min-height: 0; }
-  .fs-visual { height: 520px; max-width: 420px; width: 100%; margin: 8px auto 0; }
+  .fs-visual { height: 520px; --h: 520px; max-width: 420px; width: 100%; margin: 8px auto 0; }
   .fs-steps, .fs-more { grid-template-columns: 1fr; }
   .fs-steps { margin-top: 40px; }
 }
