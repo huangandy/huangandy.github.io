@@ -2,6 +2,12 @@
 // kind：play 動手玩、cards 牌桌、life 生活、tool 工具
 window.APPS = [
   {
+    // flagship：主力作品，在最上面有自己的一整段；小 App 那段的數字和漂浮 icon 不算它
+    id: 6846691842, icon: 'extro', date: '2026-12-16', kind: 'tool', color: '#b4473e', flagship: true,
+    name: 'Extro', sub: 'AI 幫你打電話',
+    desc: '不想打的電話交給伊多：訂位、掛號、問營業時間，打一句話交代，你按核准才撥出，講完把結果和逐字稿交回來。',
+  },
+  {
     id: 6826573662, icon: 'storewalking', date: '2026-10-28', kind: 'play', color: '#2f7d5b',
     name: '超商護照', sub: '368 鄉鎮集章',
     desc: '走到 7-ELEVEN、全家、萊爾富、OK 門口 30 公尺內，蓋一個章，把 368 個鄉鎮一個一個點亮。騎車經過不算。',

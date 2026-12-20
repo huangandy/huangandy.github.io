@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HuangAndy — 一個人做的 iOS App</title>
-  <meta name="description" content="拿手機拜拜、隔空打桌球、走去超商蓋章。一個人做的 iOS App：不架伺服器、不用註冊，梗都是台灣的。" />
-  <meta property="og:title" content="HuangAndy — 一個人做的 iOS App" />
-  <meta property="og:description" content="拿手機拜拜、隔空打桌球、走去超商蓋章。不架伺服器、不用註冊，梗都是台灣的。" />
-  <meta property="og:image" content="https://huangandy.github.io/screens/storewalking.jpg" />
+  <title>HuangAndy — Extro：AI 幫你打電話，和一堆有梗的 iOS App</title>
+  <meta name="description" content="Extro：不想打的電話交給伊多，訂位、掛號、詢問打一句話就好，你按核准才撥出。另外還有拿手機拜拜、隔空打桌球、走去超商蓋章這些一個人做的 iOS App。" />
+  <meta property="og:title" content="Extro：不想打的電話，交給伊多" />
+  <meta property="og:description" content="訂位、掛號、詢問，打一句話交代就好，你按核准才撥出。HuangAndy 一個人做的 iOS App。" />
+  <meta property="og:image" content="https://huangandy.github.io/screens/extro-og.jpg" />
   <meta name="theme-color" content="#f3eee3" />
   <!-- 沒手動切過就跟系統；第一次繪製前就決定，才不會先閃一下淺色 -->
   <script>(function () { var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();</script>
@@ -25,7 +25,8 @@
     </a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="#new">新作</a>
+        <a href="#top">Extro</a>
+        <a href="#small">小 App</a>
         <a href="#apps">全部</a>
         <a href="#rules">規矩</a>
       </div>
@@ -36,17 +37,64 @@
     </div>
   </nav>
 
-  <!-- 主視覺：所有 App 的 icon 漂在背景，捲動時以不同速度往上飄 -->
-  <header class="hero" id="top">
+  <!-- 主力作品：Extro。整頁的主角，放最上面 -->
+  <header class="flagship" id="top">
+    <div class="fs-inner">
+      <div class="fs-copy">
+        <p class="eyebrow">主力作品 · AI 電話助理</p>
+        <a class="fs-brand" href="https://heyextro.com" target="_blank" rel="noopener">
+          <img src="icons/extro.jpg" alt="" width="56" height="56" />
+          <span>Extro<small>AI 幫你打電話</small></span>
+        </a>
+        <h1>不想打的電話，<br />交給<em>伊多</em>。</h1>
+        <p class="fs-sub">
+          訂位、掛號、問營業時間、叫修冷氣，打一句話交代就好。
+          伊多會先整理成任務卡給你看，你按核准才撥出；講完把結果、逐字稿和約好的時間交回來。
+        </p>
+        <div class="fs-cta">
+          <a class="store-btn ink" href="https://apps.apple.com/tw/app/id6846691842" target="_blank" rel="noopener">在 App Store 免費下載</a>
+          <a class="fs-link" href="https://heyextro.com" target="_blank" rel="noopener">heyextro.com →</a>
+        </div>
+        <p class="fs-note">打電話用點數，1 點 = NT$1 · 也能在 LINE 跟伊多說</p>
+      </div>
+
+      <div class="fs-visual" aria-hidden="true">
+        <div class="fs-phone fs-back"><img src="screens/extro-result-dark.jpg" alt="" loading="lazy" /></div>
+        <div class="fs-phone fs-front"><img src="screens/extro-chat.jpg" alt="" /></div>
+        <span class="fs-bubble fs-ask">幫我約週三晚上洗牙</span>
+        <span class="fs-bubble fs-done"><small>✓ 已回報</small>週四下午可以到府</span>
+      </div>
+    </div>
+
+    <ol class="fs-steps">
+      <li><b>01</b><h3>打字交代</h3><p>「訂週六晚上 4 位，阿城牛肉麵」，像傳訊息給助理一樣。</p></li>
+      <li><b>02</b><h3>你按核准</h3><p>打給誰、要講什麼、大概多少點，都先給你看，沒按就不會撥。</p></li>
+      <li><b>03</b><h3>伊多打、回報</h3><p>店家問到不知道的會即時問你，講完附上摘要和逐字稿。</p></li>
+    </ol>
+
+    <div class="fs-more">
+      <figure>
+        <div class="fs-phone"><img src="screens/extro-relay.jpg" alt="伊多轉述朋友留言的畫面" loading="lazy" /></div>
+        <figcaption><b>伊多傳話</b>說「跟阿明說我晚點到」，阿明打開 App 時，他的伊多就會轉告。</figcaption>
+      </figure>
+      <figure>
+        <div class="fs-phone"><img src="screens/extro-card.jpg" alt="會閃的 3D 好友名片" loading="lazy" /></div>
+        <figcaption><b>好友名片</b>掃名片上的 QR code 加好友，名片是會閃的 3D 卡片，還能試聽對方伊多的聲音。</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- 小 App：所有 App 的 icon 漂在背景，捲動時以不同速度往上飄 -->
+  <section class="hero" id="small">
     <div class="hero-icons" id="hero-icons" aria-hidden="true"></div>
     <div class="hero-inner">
-      <p class="eyebrow">一個人做的 iOS App</p>
+      <p class="eyebrow">下班後做的小 App</p>
       <h1>
         手機拿起來，<br />
         <span class="verb-slot"><span class="verb" id="verb">拜一下</span></span>
       </h1>
       <p class="hero-sub">
-        我做會讓人想動手的 App：夾著手機拜拜、隔空打桌球、走去超商蓋章。
+        除了 Extro，我也做會讓人想動手的小 App：夾著手機拜拜、隔空打桌球、走去超商蓋章。
         不架伺服器、不用註冊，梗都是台灣的。
       </p>
       <dl class="stats">
@@ -56,7 +104,7 @@
       </dl>
     </div>
     <a class="scroll-hint" href="#new"><span></span>往下滑，看新作</a>
-  </header>
+  </section>
 
   <!--
     新作捲動故事：舞台黏在畫面上，捲動只推進劇情（參考 Heph 官網首頁）。
@@ -167,12 +215,13 @@
   </section>
 
   <section class="rules" id="rules">
-    <p class="eyebrow">做 App 的三個規矩</p>
+    <p class="eyebrow">做小 App 的三個規矩</p>
     <div class="rule-grid">
       <article class="rule">
         <span class="rule-num">壹</span>
         <h3>不架後端</h3>
         <p>沒有伺服器，就沒有伺服器會掛。資料留在你的手機，頂多 iCloud 幫你備份。也不用註冊，打開就能玩。</p>
+        <p class="rule-aside">Extro 是例外：要幫你打電話，總得有台伺服器。</p>
       </article>
       <article class="rule">
         <span class="rule-num">貳</span>

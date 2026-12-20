@@ -1,5 +1,7 @@
 (function () {
   const APPS = window.APPS || [];
+  // 小 App 那段（不架伺服器）的數字和漂浮 icon 不算主力作品
+  const SMALL = APPS.filter((a) => !a.flagship);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(pointer: fine)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -29,16 +31,16 @@
 
   /* ── 主視覺：數字、輪播動詞、漂浮 icon ── */
   document.querySelectorAll('[data-count-static="total"]').forEach((el) => { el.textContent = APPS.length; });
-  const first = APPS.map((a) => a.date).sort()[0];
+  const first = SMALL.map((a) => a.date).sort()[0];
   if (first) document.querySelector('[data-first]').textContent = first.slice(0, 7).replace('-', '.');
 
   const total = document.querySelector('[data-count="total"]');
-  if (reduced) total.textContent = APPS.length;
+  if (reduced) total.textContent = SMALL.length;
   else {
     const start = performance.now();
     const tick = (now) => {
       const k = clamp((now - start) / 1100);
-      total.textContent = Math.round(APPS.length * (1 - Math.pow(1 - k, 3)));
+      total.textContent = Math.round(SMALL.length * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -70,7 +72,7 @@
     [30, 90, 4, 0.66], [44, 11, 4, 0.52], [96, 90, 4, 0.34],
   ];
   const heroIcons = document.getElementById('hero-icons');
-  const floaters = APPS.slice(0, slots.length).map((app, i) => {
+  const floaters = SMALL.slice(0, slots.length).map((app, i) => {
     const [x, y, s, speed] = slots[i];
     const el = document.createElement('div');
     el.className = 'hero-icon';
@@ -257,9 +259,11 @@
   function render() {
     frame = 0;
     const y = scrollY, vw = innerWidth, vh = innerHeight;
-    if (!reduced && y < vh * 1.4) {
+    // 小 App 那段不在最上面了：從它進到畫面開始算捲動距離
+    const hy = y - heroIcons.parentElement.offsetTop + vh;
+    if (!reduced && hy > -vh * 0.2 && hy < vh * 2.4) {
       floaters.forEach(({ el, speed }) => {
-        el.style.transform = `translate3d(${(mx * speed * -40).toFixed(1)}px, ${(-y * speed + my * speed * -40).toFixed(1)}px, 0)`;
+        el.style.transform = `translate3d(${(mx * speed * -40).toFixed(1)}px, ${(-Math.max(0, hy - vh) * speed + my * speed * -40).toFixed(1)}px, 0)`;
       });
     }
     renderStory(y, vw, vh);
